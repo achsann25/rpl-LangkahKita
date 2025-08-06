@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semua Produk - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Semua Produk {% if active_category %}- {{ active_category | capitalize }}{% elif active_brand %}- {{ active_brand | capitalize }}{% endif %}</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="product-listing-content"> 
+            <div class="filter-sidebar">
+                <div class="filter-section brand-name-box">
+                    <h4>Nama Brand</h4>
+                    <p>{% if active_brand %}{{ active_brand | capitalize }}{% else %}Semua Brand{% endif %}</p>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Ukuran</h4>
+                    <div class="filter-options size-options-filter">
+                        <label><input type="checkbox" name="size" value="35"> 35</label>
+                        <label><input type="checkbox" name="size" value="36"> 36</label>
+                        <label><input type="checkbox" name="size" value="37"> 37</label>
+                        <label><input type="checkbox" name="size" value="38"> 38</label>
+                        <label><input type="checkbox" name="size" value="39"> 39</label>
+                        <label><input type="checkbox" name="size" value="40"> 40</label>
+                        <label><input type="checkbox" name="size" value="41"> 41</label>
+                        <label><input type="checkbox" name="size" value="42"> 42</label>
+                        <label><input type="checkbox" name="size" value="43"> 43</label>
+                        <label><input type="checkbox" name="size" value="44"> 44</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Rentang Harga</h4>
+                    <form method="GET" action="{{ url_for('products') }}" class="price-range-form"> {# Tambahkan form di sini #}
+                        <input type="hidden" name="kategori" value="{{ active_category if active_category }}"> {# Penting: untuk mempertahankan filter kategori #}
+                        <input type="hidden" name="merek" value="{{ active_brand if active_brand }}"> {# Penting: untuk mempertahankan filter merek #}
+
+                        <div class="filter-options price-range-options">
+                            <input type="number" placeholder="Min" class="price-input" name="min_price" value="{{ request.args.get('min_price', '') }}"> {# Tambah value untuk mempertahankan input #}
+                            <span>-</span>
+                            <input type="number" placeholder="Max" class="price-input" name="max_price" value="{{ request.args.get('max_price', '') }}"> {# Tambah value #}
+                            <button type="submit" class="btn apply-filter-btn">Apply</button> {# Ubah type="button" menjadi type="submit" #}
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Warna</h4>
+                    <div class="filter-options color-options">
+                        <label><input type="checkbox" name="color" value="black"><span class="color-swatch black"></span> Black</label>
+                        <label><input type="checkbox" name="color" value="white"><span class="color-swatch white"></span> White</label>
+                        <label><input type="checkbox" name="color" value="red"><span class="color-swatch red"></span> Red</label>
+                        <label><input type="checkbox" name="color" value="blue"><span class="color-swatch blue"></span> Blue</label>
+                        <label><input type="checkbox" name="color" value="green"><span class="color-swatch green"></span> Green</label>
+                    </div>
+                </div>
+            </div>
+            <div class="product-grid-container">
+                <div class="product-grid">
+                    {% for product in products %}
+                    <div class="product-item">
+                        <img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="{{ product.nama }}">
+                        <h3>{{ product.nama }}</h3>
+                        <p>Rp {{ "{:,.0f}".format(product.harga) }}</p>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn">Lihat Detail</a>
+                    </div>
+                    {% else %}
+                    <p>Belum ada produk.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Edit Produk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+       <div class="header-top">
+    {% if session.get('admin_logged_in') %}
+        <span>Anda masuk sebagai Admin</span>
+        <a href="{{ url_for('admin_logout') }}" class="admin-link">Keluar</a>
+    {% else %}
+        <a href="{{ url_for('admin_login') }}" class="admin-link">Login Admin</a>
+    {% endif %}
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">RPL Toko Sepatu</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-page-header">
+            <h2>Edit Produk: {{ product.nama }}</h2>
+            <a href="{{ url_for('admin_products') }}" class="btn-back">Kembali ke Daftar Produk</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_edit_product', product_id=product.id) }}" class="checkout-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="nama">Nama Produk:</label>
+                <input type="text" id="nama" name="nama" required class="form-control" value="{{ product.nama }}">
+            </div>
+            <div class="form-group">
+                <label for="deskripsi">Deskripsi:</label>
+                <textarea id="deskripsi" name="deskripsi" rows="4" class="form-control">{{ product.deskripsi }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="harga">Harga:</label>
+                <input type="number" id="harga" name="harga" step="0.01" required class="form-control" value="{{ product.harga }}">
+            </div>
+            <div class="form-group">
+                <label for="stok">Stok:</label>
+                <input type="number" id="stok" name="stok" required class="form-control" value="{{ product.stok }}">
+            </div>
+            <div class="form-group">
+                <label for="gambar">Upload Gambar Produk (Kosongkan jika tidak diubah):</label>
+                <input type="file" id="gambar" name="gambar" accept="image/*" class="form-control">
+                <small>Format: PNG, JPG, JPEG, GIF. Gambar saat ini: {% if product.gambar_url %}<img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="Current Image" style="max-width: 100px; max-height: 100px; display: inline-block; vertical-align: middle; margin-left: 10px;"> {{ product.gambar_url }}{% else %}Tidak ada gambar.{% endif %}</small>
+            </div>
+            <div class="form-group">
+                <label for="merek">Merek:</label>
+                <select id="merek" name="merek" class="form-control" required>
+                    <option value="">-- Pilih Merek --</option>
+                    {% for brand in brands %}
+                        <option value="{{ brand }}" {% if brand == product.merek %}selected{% endif %}>{{ brand }}</option>
+                    {% endfor %}
+                    <option value="Lainnya" {% if product.merek and product.merek not in brands %}selected{% endif %}>Lainnya (Tulis di bawah)</option>
+                </select>
+                <input type="text" id="merek_lainnya" name="merek_lainnya" class="form-control" style="display:none; margin-top: 10px;" placeholder="Masukkan merek baru">
+            </div>
+            <div class="form-group">
+                <label for="kategori">Kategori (pria/wanita/anak/unisex):</label>
+                <select id="kategori" name="kategori" class="form-control">
+                    <option value="">Pilih Kategori</option>
+                    <option value="pria" {% if product.kategori == 'pria' %}selected{% endif %}>Pria</option>
+                    <option value="wanita" {% if product.kategori == 'wanita' %}selected{% endif %}>Wanita</option>
+                    <option value="anak" {% if product.kategori == 'anak' %}selected{% endif %}>Anak</option>
+                    <option value="unisex" {% if product.kategori == 'unisex' %}selected{% endif %}>Unisex</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ukuran_tersedia">Ukuran Tersedia (pisahkan dengan koma, contoh: 38,39,40):</label>
+                <input type="text" id="ukuran_tersedia" name="ukuran_tersedia" class="form-control" value="{{ product.ukuran_tersedia }}">
+            </div>
+            <button type="submit" class="btn place-order-btn">Simpan Perubahan</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RPL Toko Sepatu. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var merekDropdown = document.getElementById('merek');
+            var merekLainnyaInput = document.getElementById('merek_lainnya');
+
+            // Fungsi untuk menampilkan/menyembunyikan input 'Lainnya'
+            function toggleMerekLainnya() {
+                if (merekDropdown.value === 'Lainnya') {
+                    merekLainnyaInput.style.display = 'block';
+                    merekLainnyaInput.setAttribute('required', 'required');
+                    // Jika merek saat ini adalah 'Lainnya', pastikan nilai lama tetap di input
+                    if (merekDropdown.dataset.currentMerek && !merekDropdown.options[merekDropdown.selectedIndex].value) {
+                         merekLainnyaInput.value = merekDropdown.dataset.currentMerek;
+                    }
+                    merekLainnyaInput.focus();
+                } else {
+                    merekLainnyaInput.style.display = 'none';
+                    merekLainnyaInput.removeAttribute('required');
+                    merekLainnyaInput.value = ''; // Bersihkan nilai jika tidak dipilih 'Lainnya'
+                }
+            }
+
+            // Panggil fungsi saat halaman dimuat untuk mengecek nilai default
+            // dan untuk kasus merek yang tidak ada di daftar dropdown
+            var currentMerek = "{{ product.merek }}";
+            var merekExistsInDropdown = false;
+            for (var i = 0; i < merekDropdown.options.length; i++) {
+                if (merekDropdown.options[i].value === currentMerek) {
+                    merekExistsInDropdown = true;
+                    break;
+                }
+            }
+
+            if (currentMerek && !merekExistsInDropdown) {
+                merekDropdown.value = 'Lainnya'; // Pilih opsi 'Lainnya' di dropdown
+                merekLainnyaInput.value = currentMerek; // Isi input 'Lainnya' dengan merek yang ada
+                merekDropdown.dataset.currentMerek = currentMerek; // Simpan merek saat ini di dataset
+            }
+            toggleMerekLainnya(); // Panggil pertama kali untuk atur visibilitas
+
+            // Panggil fungsi setiap kali dropdown berubah
+            merekDropdown.addEventListener('change', toggleMerekLainnya);
+        });
+    </script>
+</body>
+</html>

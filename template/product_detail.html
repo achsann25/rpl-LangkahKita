@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.nama }} - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+       <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-detail-header">
+            <h3>Informasi Produk</h3>
+            <a href="javascript:history.back()" class="btn-back">Kembali</a>
+        </div>
+
+        <div class="product-detail-content">
+            <div class="product-item-box">
+                <img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="{{ product.nama }}">
+            </div>
+            <div class="product-info-box">
+                <h4>Informasi Sepatu</h4>
+                <h2 class="product-name">{{ product.nama }}</h2>
+                <p class="product-price">Rp {{ "{:,.0f}".format(product.harga) }}</p>
+
+                <div class="size-selection">
+                    <label>Ukuran Sepatu</label>
+                    <div class="size-options">
+                        {% if product.ukuran_tersedia_list %}
+                            {% for size in product.ukuran_tersedia_list %}
+                            <span class="size-item" data-size="{{ size }}">{{ size }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <p>Ukuran tidak tersedia.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="quantity-control-detail">
+                    <label for="quantity">Jumlah</label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stok }}">
+                </div>
+
+                <div class="product-actions">
+                    <form id="buyNowForm" action="{{ url_for('checkout') }}" method="POST" style="display: flex; width: 100%; gap: 15px; flex-wrap: wrap;">
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="hidden" name="quantity" id="hidden_quantity_input" value="1"> 
+                        <input type="hidden" name="selected_size" id="hidden_selected_size"> 
+
+                        <button type="submit" class="btn btn-buy-now">Beli Sekarang</button>
+                        <span id="size_error_message" class="error-message" style="width: 100%; text-align: center;"></span> </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RPL Toko Sepatu. Semua Hak Dilindungi.</p>
+            <p>Ukuran 1400 x 900px, Font 16 arial warna hitam, Nama Form: P07</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const quantityInput = document.getElementById('quantity');
+            const hiddenQuantityInput = document.getElementById('hidden_quantity_input');
+            const sizeOptions = document.querySelectorAll('.size-item');
+            const hiddenSelectedSize = document.getElementById('hidden_selected_size');
+            const buyNowForm = document.getElementById('buyNowForm');
+            const sizeErrorMessage = document.getElementById('size_error_message'); // Ambil elemen pesan error
+
+            // Logic untuk update hidden quantity
+            if (quantityInput && hiddenQuantityInput) {
+                quantityInput.addEventListener('input', function() {
+                    hiddenQuantityInput.value = this.value;
+                });
+            }
+
+            // Logic untuk memilih ukuran
+            let selectedSizeElement = null; 
+
+            sizeOptions.forEach(sizeItem => {
+                sizeItem.addEventListener('click', function() {
+                    if (selectedSizeElement) {
+                        selectedSizeElement.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    selectedSizeElement = this; 
+
+                    hiddenSelectedSize.value = this.dataset.size;
+                    sizeErrorMessage.textContent = ''; // Hapus pesan error jika ukuran dipilih
+                    sizeErrorMessage.style.display = 'none';
+                });
+            });
+
+            // Logic validasi saat form disubmit (tombol "Beli Sekarang" diklik)
+            buyNowForm.addEventListener('submit', function(event) {
+                if (!hiddenSelectedSize.value) { 
+                    event.preventDefault(); // Batalkan submit form
+                    sizeErrorMessage.textContent = 'Mohon pilih ukuran sepatu terlebih dahulu!'; // Atur teks pesan error
+                    sizeErrorMessage.style.display = 'block'; // Tampilkan pesan error
+                    // Tambahkan sedikit scroll jika tombol tidak terlihat
+                    buyNowButton.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                } else {
+                    sizeErrorMessage.textContent = ''; // Pastikan pesan error kosong
+                    sizeErrorMessage.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

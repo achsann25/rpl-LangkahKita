@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+   <header>
+  <div class="header-top">
+    </div>
+
+    <div class="container header-main">
+        <div class="logo">
+            <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+        </div>
+        <nav class="main-nav">
+    <ul>
+        <li><a href="{{ url_for('brands') }}">Brand</a></li> <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+        <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+        <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+    </ul>
+</nav>
+       
+</header>
+
+<main>
+    <section class="promo-banner">
+        <div class="container">
+            <img src="{{ url_for('static', filename='images/iklan-sepatu.jpg') }}" alt="Iklan Sepatu Terbaru">
+            </div>
+    </section>
+
+    <section class="featured-products container">
+        </section>
+</main>
+
+    <main class="container cart-page">
+        <h2>Keranjang Belanja Anda</h2>
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <img src="{{ url_for('static', filename='images/' + item.gambar_url) }}" alt="{{ item.nama }}">
+                <div class="item-details">
+                    <h3>{{ item.nama }}</h3>
+                    <p>Ukuran: {{ item.ukuran }}</p>
+                    <p>Harga: Rp {{ "{:,.0f}".format(item.harga) }}</p>
+                    <div class="quantity-control">
+                        <label for="qty{{ item.id }}">Jumlah:</label>
+                        <input type="number" id="qty{{ item.id }}" value="{{ item.kuantitas }}" min="1">
+                        <button class="remove-item">Hapus</button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p>Keranjang Anda kosong. Ini adalah tampilan dummy.</p>
+            <p>Untuk fungsionalitas keranjang yang sesungguhnya, Anda perlu implementasi JavaScript.</p>
+            {% endfor %}
+        </div>
+        <div class="cart-summary">
+            <h3>Total: Rp 1.200.000 (Total Dummy)</h3> 
+            <a href="{{ url_for('checkout') }}" class="btn checkout-btn">Lanjutkan ke Pembayaran</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

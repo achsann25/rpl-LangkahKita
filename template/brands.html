@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Brand - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+             <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+        </div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="text-center mb-4">Telusuri Berdasarkan Merek</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+            {% if brands %}
+                {% for brand in brands %}
+                    <a href="{{ url_for('products', merek=brand) }}" class="btn btn-outline-primary btn-lg rounded-pill px-4 py-2 shadow-sm">
+                        {{ brand }}
+                    </a>
+                {% endfor %}
+            {% else %}
+                <p>Belum ada merek yang tersedia.</p>
+            {% endif %}
+        </div>
+
+        <h2 class="text-center mb-4">Produk Terbaru dari Berbagai Merek</h2> 
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-item">
+                <img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="{{ product.nama }}">
+                <h3>{{ product.nama }}</h3>
+                <p>Rp {{ "{:,.0f}".format(product.harga) }}</p>
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn">Lihat Detail</a>
+            </div>
+            {% else %}
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RPL Toko Sepatu. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Pesanan - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+       <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <!-- Ikon keranjang sudah dihapus -->
+            </div>
+        </div>
+    </header>
+
+    <main class="container order-confirmation-page">
+        {# PENTING: Blok ini untuk menampilkan pesan flash (alert hijau/merah) #}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="confirmation-box">
+            <h2>Pesanan Berhasil Dibuat! 🎉</h2>
+            <p>Terima kasih telah berbelanja di LangkahKita. Pesanan Anda telah berhasil kami terima.</p>
+            
+            <div class="order-details-summary">
+                <p><strong>Nomor Pesanan:</strong> <span class="order-id">{{ order_id }}</span></p>
+                <p><strong>Status:</strong> Menunggu Pembayaran</p>
+                <p><strong>Total Pembayaran:</strong> Rp {{ "{:,.0f}".format(total_price) }}</p>
+                <p><strong>Metode Pembayaran:</strong> {{ payment_method }}</p>
+                <p><strong>Metode Pengiriman:</strong> {{ shipping_method }}</p>
+                <p><strong>Ukuran Sepatu:</strong> {{ selected_size }}</p> {# TAMBAHAN UNTUK UKURAN #}
+            </div>
+
+            <div class="customer-info-summary">
+                <h3>Informasi Pengiriman</h3>
+                <p><strong>Penerima:</strong> {{ customer_name }}</p>
+                <p><strong>Telepon:</strong> {{ customer_phone }}</p>
+                <p><strong>Alamat:</strong> {{ customer_address }}</p>
+            </div>
+
+           <div class="next-steps">
+    <h3>Langkah Selanjutnya:</h3>
+    {% if payment_method == 'Virtual Account' %}
+        <p>Lakukan pembayaran ke **Virtual Account** berikut:</p>
+        <p><strong>Bank:</strong> {{ payment_details.bank_name }}</p>
+        <p><strong>Nomor VA:</strong> <span style="font-weight: bold; color: #007bff; font-size: 1.2em;">{{ payment_details.va_number }}</span></p>
+        <p><strong>Jumlah:</strong> Rp {{ "{:,.0f}".format(total_price) }}</p>
+        <p>{{ payment_details.instructions }}</p>
+    {% elif payment_method == 'QRIS Pay' %}
+        <p>Scan **QRIS Code** berikut untuk menyelesaikan pembayaran:</p>
+        <div style="text-align: center; margin: 20px 0;">
+            <img src="{{ payment_details.qr_code_url }}" alt="QRIS Code" style="width: 200px; height: 200px; border: 1px solid #ddd; border-radius: 5px;">
+        </div>
+        <p>{{ payment_details.instructions }}</p>
+        <p><strong>Jumlah:</strong> Rp {{ "{:,.0f}".format(total_price) }}</p>
+    {% elif payment_method == 'Credit Card' %}
+        <p>{{ payment_details.instructions }}</p>
+        <p><strong>Jumlah:</strong> Rp {{ "{:,.0f}".format(total_price) }}</p>
+    {% else %} {# Default jika ada metode pembayaran lain yang tidak teridentifikasi #}
+        <p>{{ payment_details.instructions }}</p>
+    {% endif %}
+    <p>Anda akan menerima notifikasi email/SMS ketika pesanan diproses.</p>
+</div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+    <a href="{{ url_for('index') }}" class="btn back-to-home-btn">Kembali ke Beranda</a>
+</body>
+</html>

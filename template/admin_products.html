@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manajemen Produk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Styling khusus admin jika diperlukan (akan digabungkan ke style.css utama nanti) */
+        .admin-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .admin-page-header h2 {
+            font-size: 2em;
+            color: #333;
+            margin: 0;
+        }
+        .admin-actions { /* Untuk tombol di atas tabel admin */
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse; /* Hapus spasi antar sel tabel */
+            margin-bottom: 30px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden; /* Untuk border-radius di tabel */
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .admin-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .admin-table tr:nth-child(even) { /* Warna latar belakang bergantian untuk baris */
+            background-color: #f9f9f9;
+        }
+        .admin-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        .admin-table img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .admin-table .action-buttons a, .admin-table .action-buttons button {
+            margin-right: 5px;
+            padding: 6px 10px;
+            font-size: 0.85em;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .admin-table .action-buttons a.edit-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .admin-table .action-buttons a.edit-btn:hover {
+            background-color: #0056b3;
+        }
+        .admin-table .action-buttons button.delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .admin-table .action-buttons button.delete-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+       <div class="header-top">
+    {% if session.get('admin_logged_in') %}
+        <span>Anda masuk sebagai Admin</span>
+        <a href="{{ url_for('admin_login') }}" class="admin-link">Keluar</a>
+    {% else %}
+        <a href="{{ url_for('admin_login') }}" class="admin-link">Login Admin</a>
+    {% endif %}
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+           
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-page-header">
+            <h2>Manajemen Produk</h2>
+            <a href="{{ url_for('admin_add_product') }}" class="btn">Tambah Produk Baru</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-content">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gambar</th>
+                        <th>Nama Produk</th>
+                        <th>Merek</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td><img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="{{ product.nama }}"></td>
+                        <td>{{ product.nama }}</td>
+                        <td>{{ product.merek }}</td>
+                        <td>{{ product.kategori }}</td>
+                        <td>Rp {{ "{:,.0f}".format(product.harga) }}</td>
+                        <td>{{ product.stok }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" class="edit-btn btn">Edit</a>
+                            <form action="{{ url_for('admin_delete_product', product_id=product.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="delete-btn btn" onclick="return confirm('Anda yakin ingin menghapus produk ini?');">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align: center;">Belum ada produk. Silakan <a href="{{ url_for('admin_add_product') }}">tambahkan produk baru</a>.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

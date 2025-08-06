@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+      <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Koleksi Sepatu Terbaru!</h2>
+                <p>Temukan sepatu impian Anda dari merek-merek ternama.</p>
+                <a href="{{ url_for('products') }}" class="btn">Lihat Semua Produk</a>
+            </div>
+        </section>
+
+        <section class="featured-products container">
+            <h2>Produk Unggulan</h2>
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-item">
+                    <img src="{{ url_for('static', filename='images/' + product.gambar_url) }}" alt="{{ product.nama }}">
+                    <h3>{{ product.nama }}</h3>
+                    <p>Rp {{ "{:,.0f}".format(product.harga) }}</p>
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn">Lihat Detail</a>
+                </div>
+                {% else %}
+                <p>Belum ada produk unggulan. </p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

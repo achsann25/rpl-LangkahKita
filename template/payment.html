@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <!-- Ikon keranjang sudah dihapus -->
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="payment-page-header">
+            <h2>Pembayaran</h2>
+            <a href="javascript:history.back()" class="btn-back">Kembali</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="payment-content">
+            <div class="payment-methods-column">
+                <h3>Metode Pembayaran</h3>
+                <form> 
+                    <div class="form-group-radio">
+                        <input type="radio" id="virtual_account" name="payment_method" value="Virtual Account" checked>
+                        <label for="virtual_account">Virtual Account</label>
+                    </div>
+                    <div class="form-group-radio">
+                        <input type="radio" id="qris_pay" name="payment_method" value="QRIS Pay">
+                        <label for="qris_pay">QRIS Pay</label>
+                    </div>
+                    <div class="form-group-radio">
+                        <input type="radio" id="credit_card" name="payment_method" value="Credit Card">
+                        <label for="credit_card">Credit Card</label>
+                    </div>
+                </form>
+            </div>
+
+            <div class="payment-info-and-summary">
+                <div class="total-belanja-box">
+                    <h3>Total Belanja</h3>
+                    {% if item_for_payment %}
+                        <div class="summary-item-payment">
+                            <img src="{{ url_for('static', filename='images/' + item_for_payment.gambar_url) }}" alt="{{ item_for_payment.nama }}">
+                            <div class="item-details">
+                                <p>{{ item_for_payment.nama }}</p>
+                                <p>Qty: {{ item_for_payment.quantity }}</p>
+                                <p>Ukuran: {{ item_for_payment.selected_size }}</p> {# TAMBAHAN UNTUK UKURAN #}
+                                <p>Harga: Rp {{ "{:,.0f}".format(item_for_payment.harga) }}</p>
+                            </div>
+                        </div>
+                        <div class="summary-total-payment">
+                            <p>Subtotal: Rp {{ "{:,.0f}".format(item_for_payment.subtotal) }}</p>
+                            {% if shipping_info.get('shipping_method') %}
+                                {% set ongkir_harga = 15000 if "Standard" in (shipping_info.get('shipping_method') | default('')) else 30000 %}
+                                <p>Ongkir ({{ shipping_info.get('shipping_method') }}): Rp {{ "{:,.0f}".format(ongkir_harga) }}</p>
+                                <p>Total Akhir: <strong>Rp {{ "{:,.0f}".format(item_for_payment.subtotal + ongkir_harga) }}</strong></p>
+                            {% else %}
+                                <p>Ongkir: Rp 0</p>
+                                <p>Total Akhir: <strong>Rp {{ "{:,.0f}".format(item_for_payment.subtotal) }}</strong></p>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <p>Tidak ada item untuk pembayaran.</p>
+                    {% endif %}
+                </div>
+
+                <div class="shipping-info-box">
+                    <h3>Informasi Pengiriman</h3>
+                    {% if shipping_info %}
+                        <p><strong>Nama:</strong> {{ shipping_info.get('nama_lengkap', '-') }}</p>
+                        <p><strong>Email:</strong> {{ shipping_info.get('email', 'N/A') }}</p> 
+                        <p><strong>No. Telepon:</strong> {{ shipping_info.get('nomor_telepon', '-') }}</p>
+                        <p><strong>Alamat:</strong> {{ shipping_info.get('alamat', '-') }}, {{ shipping_info.get('kecamatan', '-') }}, {{ shipping_info.get('kota', '-') }}, {{ shipping_info.get('provinsi', '-') }} {{ shipping_info.get('kodepos', '-') }}</p>
+                        <p><strong>Metode Pengiriman:</strong> {{ shipping_info.get('shipping_method', '-') }}</p>
+                        <p><strong>Ukuran Sepatu:</strong> {{ shipping_info.get('selected_size', '-') }}</p> {# TAMBAHAN UNTUK UKURAN #}
+                    {% else %}
+                        <p>Informasi pengiriman tidak tersedia.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <form action="{{ url_for('order_confirmation') }}" method="POST"> 
+                <!-- Input hidden untuk membawa data yang diperlukan ke halaman konfirmasi -->
+                {% if item_for_payment %}
+                <input type="hidden" name="product_id" value="{{ item_for_payment.id }}">
+                <input type="hidden" name="quantity" value="{{ item_for_payment.quantity }}">
+                <input type="hidden" name="item_name" value="{{ item_for_payment.nama }}">
+                <input type="hidden" name="selected_size" value="{{ item_for_payment.selected_size }}"> {# TAMBAHAN UNTUK UKURAN #}
+                {% set ongkir_harga_final = 15000 if "Standard" in (shipping_info.get('shipping_method', '') | default('')) else 30000 %}
+                <input type="hidden" name="total_price" value="{{ item_for_payment.subtotal + ongkir_harga_final }}"> 
+                {% endif %}
+                
+                {% if shipping_info %}
+                <input type="hidden" name="customer_name" value="{{ shipping_info.get('nama_lengkap', '-') }}">
+                <input type="hidden" name="customer_phone" value="{{ shipping_info.get('nomor_telepon', '-') }}">
+                <input type="hidden" name="customer_address" value="{{ shipping_info.get('alamat', '-') }}, {{ shipping_info.get('kecamatan', '-') }}, {{ shipping_info.get('kota', '-') }}, {{ shipping_info.get('provinsi', '-') }} {{ shipping_info.get('kodepos', '-') }}">
+                <input type="hidden" name="selected_payment_method" value="Virtual Account"> <!-- Ini masih dummy, butuh JS untuk ambil dari radio button -->
+                <input type="hidden" name="selected_shipping_method" value="{{ shipping_info.get('shipping_method', '-') }}">
+                {% endif %}
+
+                <button type="submit" class="btn confirm-payment-btn">Buat Pesanan</button>
+            </form>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+            </div>
+        </footer>
+    </body>
+    </html>

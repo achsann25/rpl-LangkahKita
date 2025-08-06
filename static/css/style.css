@@ -1,0 +1,1068 @@
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+}
+
+/* Header Styling */
+header {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    border-bottom: 5px solid #007bff;
+}
+
+.header-top {
+    text-align: right;
+    padding-bottom: 5px;
+    font-size: 0.9em;
+    padding-right: 20px; 
+    padding-left: 20px;
+}
+
+.header-top a {
+    color: white;
+    margin-left: 10px;
+}
+
+.header-top a:hover {
+    text-decoration: underline;
+}
+
+/* Styling untuk user info saat login (tidak digunakan di versi ini) */
+.header-top .user-info {
+    color: #a0a0a0; 
+    margin-right: 10px;
+    font-weight: normal;
+}
+
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 20px;
+}
+
+.main-nav a {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.header-icons {
+    /* Jika ada ikon keranjang atau search, letakkan di sini */
+}
+
+/* Hero Section */
+.hero {
+    background: url('../images/iklan-sepatu.jpg') no-repeat center center;
+    background-size: cover; 
+    color: white; 
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 30px;
+    min-height: 400px; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h2 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+}
+
+.hero p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7); 
+}
+
+/* Product Grid */
+.featured-products, .product-list-section {
+    margin-bottom: 50px;
+}
+
+.featured-products h2, .product-list-section h2, .brand-list-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    color: #333;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    margin-top: 0; 
+}
+
+.product-item {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+}
+
+.product-item img {
+    max-width: 100%;
+    height: 200px; 
+    object-fit: contain; 
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.product-item h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-item p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Product Detail Page */
+.product-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.product-detail-header h3 {
+    font-size: 2em;
+    color: #333;
+    margin: 0;
+}
+
+.btn-back {
+    background-color: #6c757d;
+}
+
+.btn-back:hover {
+    background-color: #5a6268;
+}
+
+.product-detail-content {
+    display: flex;
+    gap: 40px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 50px;
+}
+
+.product-item-box {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.product-item-box img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.product-info-box {
+    flex: 1.5;
+    padding: 20px;
+}
+
+.product-info-box h4 {
+    color: #777;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.product-name {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    font-size: 1.8em;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.size-selection label, .quantity-control-detail label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.size-item {
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.size-item:hover {
+    background-color: #f0f0f0;
+}
+
+.size-item.selected {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px #007bff; 
+}
+
+.quantity-control-detail input[type="number"] {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-add-to-cart, .btn-buy-now {
+    flex: 1;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+.btn-add-to-cart {
+    background-color: #28a745;
+}
+
+.btn-add-to-cart:hover {
+    background-color: #218838;
+}
+
+/* Brand List Page */
+.brand-list-section {
+    margin-top: 40px;
+    margin-bottom: 50px;
+}
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.brand-item {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #333;
+    transition: all 0.3s ease;
+    text-decoration: none; /* Make sure links don't have underline */
+}
+
+.brand-item:hover {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+/* Product Listing Content (untuk halaman products.html, termasuk filter) */
+.product-listing-content {
+    display: flex;
+    gap: 30px; /* Jarak antara sidebar dan main content */
+    align-items: flex-start; /* Aligns content to the top */
+    margin-bottom: 50px;
+    padding-top: 20px; /* Memberikan jarak dari judul h2 di atasnya */
+    flex-wrap: nowrap; /* Pastikan tidak wrap di layar lebar */
+}
+
+/* Filter Sidebar Styling */
+.filter-sidebar {
+    flex-shrink: 0;
+    width: 250px; 
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.filter-section {
+    margin-top: 30px; 
+    padding-top: 20px;
+    border-top: 1px solid #eee; 
+}
+
+.filter-section:first-of-type {
+    margin-top: 0; 
+    padding-top: 0;
+    border-top: none;
+}
+
+.filter-section h3, .filter-section h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.5em; 
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Styling untuk Nama Brand Box di Filter */
+.brand-name-box {
+    text-align: center;
+}
+
+.brand-name-box p {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #007bff;
+    margin: 0;
+}
+
+/* Styling untuk Ukuran Filter Grid */
+.size-options-filter { 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    justify-content: center;
+}
+
+.size-options-filter label {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.size-options-filter label:hover {
+    background-color: #eee;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.size-options-filter input[type="checkbox"] {
+    margin-right: 0; 
+    transform: scale(1); 
+}
+
+/* Styling untuk Rentang Harga */
+.price-range-options {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    flex-wrap: wrap; 
+}
+
+.price-range-options .price-input {
+    flex: 1; 
+    width: 95px; /* Lebar tetap untuk input, dihitung (250px sidebar - 2*25px padding - 10px gap) / 2 input */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+.price-range-options span {
+    color: #555;
+    flex-shrink: 0; 
+}
+
+.price-range-options .btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+    flex-shrink: 0;
+    width: 100%; 
+    margin-top: 10px; 
+}
+
+/* Styling untuk Warna */
+.color-options {
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;
+    justify-content: center;
+}
+
+.color-options label {
+    flex-direction: column; 
+    text-align: center;
+    font-size: 0.85em;
+    gap: 5px;
+    margin-bottom: 0;
+    padding: 5px; 
+}
+
+.color-options input[type="checkbox"] {
+    margin-right: 0;
+    order: 2; 
+}
+
+.color-swatch {
+    display: inline-block;
+    width: 30px; 
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-bottom: 5px; 
+    order: 1; 
+}
+
+.color-swatch:hover {
+    box-shadow: 0 0 0 3px #007bff; 
+    border-color: #007bff;
+}
+
+/* Warna spesifik untuk swatch */
+.color-swatch.black { background-color: #000000; }
+.color-swatch.white { background-color: #ffffff; border-color: #bbb; }
+.color-swatch.red { background-color: #f44336; }
+.color-swatch.blue { background-color: #2196f3; }
+.color-swatch.green { background-color: #4caf50; }
+.color-swatch.yellow { background-color: #ffff00; border-color: #bbb; }
+.color-swatch.gray { background-color: #808080; }
+.color-swatch.pink { background-color: #ffc0cb; }
+
+
+/* Product Grid Container (kolom produk) */
+.product-grid-container {
+    flex-grow: 1; 
+    padding-top: 0; 
+}
+
+/* Clearfix for float (jika masih ada float di tempat lain) */
+.container:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Checkout Page Styling */
+.checkout-page-header, .payment-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+.checkout-page-header h2, .payment-page-header h2 {
+    font-size: 2em;
+    color: #333;
+    margin: 0;
+}
+
+.checkout-content, .payment-content {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.checkout-form-column {
+    flex: 2;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.checkout-form-column h3, .shipping-method-box h3, .order-summary-box h3,
+.payment-methods-column h3, .total-belanja-box h3, .shipping-info-box h3 {
+    font-size: 1.5em;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea,
+.form-group select {
+    width: calc(100% - 20px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    margin-top: 20px;
+}
+
+.checkout-summary-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.shipping-method-box, .order-summary-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.shipping-method-box p {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.order-summary-box .summary-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #eee;
+    align-items: center;
+}
+
+.order-summary-box .summary-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.order-summary-box .item-details {
+    flex: 1;
+}
+
+.order-summary-box .item-details p {
+    margin: 5px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.order-summary-box .summary-total {
+    text-align: right;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Payment Page Styling */
+.payment-content {
+    align-items: flex-start; /* Align items to the top */
+}
+
+.payment-methods-column {
+    flex: 1;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-group-radio {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-radio input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2); /* Make radio buttons slightly larger */
+}
+
+.form-group-radio label {
+    font-size: 1.1em;
+    color: #333;
+    cursor: pointer;
+}
+
+.payment-info-and-summary {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.total-belanja-box, .shipping-info-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.total-belanja-box h3, .shipping-info-box h3 {
+    font-size: 1.5em;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.total-belanja-box .summary-item-payment {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #eee;
+    align-items: center;
+}
+
+.total-belanja-box .summary-item-payment img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.total-belanja-box .item-details {
+    flex: 1;
+}
+
+.total-belanja-box .item-details p {
+    margin: 5px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.total-belanja-box .summary-total-payment p {
+    margin: 8px 0;
+    text-align: right;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.total-belanja-box .summary-total-payment strong {
+    font-size: 1.3em;
+    color: #007bff;
+}
+
+.shipping-info-box p {
+    margin: 8px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.shipping-info-box strong {
+    color: #333;
+    display: inline-block;
+    width: 120px; /* Untuk menyelaraskan label */
+}
+
+.confirm-payment-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.3em;
+    margin-top: 30px;
+    background-color: #28a745;
+}
+
+.confirm-payment-btn:hover {
+    background-color: #218838;
+}
+
+/* Flash Messages */
+.flashes {
+    list-style: none;
+    padding: 10px 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+    max-width: 900px;
+    text-align: center;
+}
+
+.flashes li {
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+
+.flashes.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flashes.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Register/Login Page Styling (Tidak digunakan di versi ini, tapi tetap ada di CSS) */
+.register-page, .login-page {
+    margin-top: 40px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.register-page h2, .login-page h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.register-page .checkout-form, .login-page .checkout-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.register-page .btn, .login-page .btn {
+    margin-top: 20px;
+    width: 100%;
+    font-size: 1.1em;
+}
+
+.login-link, .register-link {
+    margin-top: 20px;
+    font-size: 1em;
+    color: #555;
+}
+
+/* Order Confirmation Page Styling */
+.order-confirmation-page {
+    margin-top: 40px;
+    margin-bottom: 50px;
+}
+
+.confirmation-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.confirmation-box h2 {
+    color: #28a745; 
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.confirmation-box p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.order-details-summary, .customer-info-summary, .next-steps {
+    background-color: #f8f8f8;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.order-details-summary p, .customer-info-summary p, .next-steps p {
+    margin: 8px 0;
+    font-size: 1em;
+}
+
+.order-details-summary strong {
+    color: #333;
+    display: inline-block;
+    width: 150px; 
+    margin-right: 10px;
+}
+
+.order-id {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.2em;
+}
+
+.next-steps h3 {
+    font-size: 1.3em;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 10px;
+}
+
+.back-to-home-btn {
+    margin-top: 40px;
+    font-size: 1.1em;
+    padding: 12px 30px;
+    border-radius: 25px; 
+    background-color: #007bff;
+}
+
+.back-to-home-btn:hover {
+    background-color: #0056b3;
+}
+
+
+/* Footer Styling */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) { 
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px; 
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .header-main {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+
+    .main-nav li {
+        margin: 5px 0;
+    }
+
+    .hero {
+        padding: 60px 15px;
+        min-height: 300px; 
+    }
+
+    .hero h2 {
+        font-size: 2.2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .product-detail-content, .checkout-content, .payment-content, .product-listing-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .product-info-box {
+        padding: 0;
+    }
+
+    .product-name {
+        font-size: 1.8em;
+    }
+
+    .product-price {
+        font-size: 1.4em;
+    }
+
+    .product-actions {
+        flex-direction: column;
+    }
+
+    .filter-sidebar {
+        width: auto;
+        flex-shrink: unset; 
+        box-shadow: none; 
+        border-radius: 0; 
+        padding: 15px; 
+    }
+
+    .filter-sidebar .filter-section {
+        box-shadow: none;
+        border-radius: 0;
+        margin-top: 15px; 
+        padding-top: 15px;
+        border-bottom: 1px solid #eee; 
+    }
+    .filter-sidebar .filter-section:first-of-type {
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .filter-sidebar .filter-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .product-list-section .product-grid {
+        margin-left: 0;
+    }
+
+    .checkout-form-column, .shipping-method-box, .order-summary-box,
+    .payment-methods-column, .total-belanja-box, .shipping-info-box,
+    .confirmation-box {
+        padding: 20px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .confirmation-box h2 {
+        font-size: 2em;
+    }
+
+    .order-details-summary strong, .customer-info-summary strong {
+        width: auto;
+        display: block;
+        margin-bottom: 5px;
+    }
+}
+/* Styling untuk pesan error inline (misal untuk validasi ukuran) */
+.error-message {
+    color: #dc3545; /* Merah */
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block; /* Agar mengambil baris baru */
+    font-weight: bold;
+}

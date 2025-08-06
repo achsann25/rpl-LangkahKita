@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LangkahKita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+      <div class="header-top">
+    <div class="auth-links">
+        {% if session.get('user_id') %}
+            <span>Halo, {{ session.get('user_name', 'Pengguna') }}!</span>
+            <a href="{{ url_for('account_page') }}">Akun Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+            <a href="{{ url_for('register') }}">Daftar</a>
+            <a href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+    </div>
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('brands') }}">Brand</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=pria">Pria</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=wanita">Wanita</a></li>
+                    <li><a href="{{ url_for('products') }}?kategori=anak">Anak</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <!-- Ikon keranjang sudah dihapus -->
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="checkout-page-header">
+            <h2>Checkout</h2>
+            <a href="javascript:history.back()" class="btn-back">Kembali</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="checkout-content">
+            <div class="checkout-form-column">
+                <form class="checkout-form" method="POST" action="{{ url_for('payment_page') }}"> 
+                    <h3>Informasi Pengiriman</h3>
+                    <div class="form-group">
+                        <label for="nama_lengkap">Nama Lengkap:</label>
+                        <input type="text" id="nama_lengkap" name="nama_lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alamat">Alamat:</label>
+                        <textarea id="alamat" name="alamat" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="provinsi">Provinsi:</label>
+                        <input type="text" id="provinsi" name="provinsi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kota">Kota:</label>
+                        <input type="text" id="kota" name="kota" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kecamatan">Kecamatan:</label>
+                        <input type="text" id="kecamatan" name="kecamatan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kodepos">Kode Pos:</label>
+                        <input type="text" id="kodepos" name="kodepos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nomor_telepon">Nomor Telepon:</label>
+                        <input type="tel" id="nomor_telepon" name="nomor_telepon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required> 
+                    </div>
+                    
+                    <!-- Input tersembunyi untuk membawa data produk ke halaman pembayaran -->
+                    {% if item_for_checkout %}
+                    <input type="hidden" name="product_id" value="{{ item_for_checkout.id }}">
+                    <input type="hidden" name="quantity" value="{{ item_for_checkout.quantity }}">
+                    <input type="hidden" name="selected_size" value="{{ item_for_checkout.selected_size }}"> {# TAMBAHAN UNTUK UKURAN #}
+                    {% endif %}
+
+                    <button type="submit" class="btn place-order-btn">Lanjutkan</button>
+                </form>
+            </div>
+
+            <div class="checkout-summary-column">
+                <div class="shipping-method-box">
+                    <h3>Metode Pengiriman</h3>
+                    <p>Pilih metode pengiriman (contoh: JNE, TIKI, GoSend)</p>
+                    <div class="form-group">
+                        <select id="shipping_method" name="shipping_method"> 
+                            <option value="Standard (Rp 15.000)">Standard (Rp 15.000)</option>
+                            <option value="Express (Rp 30.000)">Express (Rp 30.000)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="order-summary-box">
+                    <h3>Ringkasan Belanja</h3>
+                    {% if item_for_checkout %}
+                        <div class="summary-item">
+                            <img src="{{ url_for('static', filename='images/' + item_for_checkout.gambar_url) }}" alt="{{ item_for_checkout.nama }}">
+                            <div class="item-details">
+                                <p>{{ item_for_checkout.nama }}</p>
+                                <p>Qty: {{ item_for_checkout.quantity }}</p>
+                                <p>Ukuran: {{ item_for_checkout.selected_size }}</p> {# TAMBAHAN UNTUK UKURAN #}
+                                <p>Harga: Rp {{ "{:,.0f}".format(item_for_checkout.harga) }}</p>
+                                <p>Subtotal: Rp {{ "{:,.0f}".format(item_for_checkout.subtotal) }}</p>
+                            </div>
+                        </div>
+                        <div class="summary-total">
+                            <p>Total Pembelian: <strong>Rp {{ "{:,.0f}".format(item_for_checkout.subtotal) }}</strong></p>
+                        </div>
+                    {% else %}
+                        <p>Tidak ada item untuk checkout. Silakan pilih produk dari <a href="{{ url_for('products') }}">daftar produk</a>.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LangkahKita. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

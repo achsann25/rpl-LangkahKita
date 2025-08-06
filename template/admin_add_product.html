@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Tambah Produk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+      <div class="header-top">
+    {% if session.get('admin_logged_in') %}
+        <span>Anda masuk sebagai Admin</span>
+        <a href="{{ url_for('admin_logout') }}" class="admin-link">Keluar</a>
+    {% else %}
+        <a href="{{ url_for('admin_login') }}" class="admin-link">Login Admin</a>
+    {% endif %}
+</div>
+        <div class="container header-main">
+            <div class="logo">
+                <h1><a href="{{ url_for('index') }}">LangkahKita</a></h1>
+            </div>
+            
+            <div class="header-icons">
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="admin-page-header">
+            <h2>Tambah Produk Baru</h2>
+            <a href="{{ url_for('admin_products') }}" class="btn-back">Kembali ke Daftar Produk</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}">
+                        <li>{{ message }}</li>
+                    </ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_add_product') }}" class="checkout-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="nama">Nama Produk:</label>
+                <input type="text" id="nama" name="nama" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="deskripsi">Deskripsi:</label>
+                <textarea id="deskripsi" name="deskripsi" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="harga">Harga:</label>
+                <input type="number" id="harga" name="harga" step="0.01" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="stok">Stok:</label>
+                <input type="number" id="stok" name="stok" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="gambar">Upload Gambar Produk:</label>
+                <input type="file" id="gambar" name="gambar" accept="image/*" class="form-control">
+                <small>Format: PNG, JPG, JPEG, GIF</small>
+            </div>
+            <div class="form-group">
+                <label for="merek">Merek:</label>
+                <select id="merek" name="merek" class="form-control" required>
+                    <option value="">-- Pilih Merek --</option>
+                    {% for brand in brands %}
+                        <option value="{{ brand }}">{{ brand }}</option>
+                    {% endfor %}
+                    <option value="Adidas">Adidas</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Puma">Puma</option>
+                    <option value="Converse">Converse</option>
+                </select>
+                <input type="text" id="merek_lainnya" name="merek_lainnya" class="form-control" style="display:none; margin-top: 10px;" placeholder="Masukkan merek baru">
+            </div>
+            <div class="form-group">
+    <label for="kategori">Kategori:</label>
+    <select id="kategori" name="kategori" class="form-control">
+        <option value="">Pilih Kategori</option>
+        <option value="pria">Pria</option>
+        <option value="wanita">Wanita</option>
+        <option value="anak">Anak</option>
+        <option value="unisex">Unisex</option>
+    </select>
+</div>
+            <div class="form-group">
+                <label for="ukuran_tersedia">Ukuran Tersedia (pisahkan dengan koma, contoh: 38,39,40):</label>
+                <input type="text" id="ukuran_tersedia" name="ukuran_tersedia" class="form-control">
+            </div>
+            <button type="submit" class="btn place-order-btn">Tambah Produk</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RPL Toko Sepatu. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('merek').addEventListener('change', function() {
+            var merekLainnyaInput = document.getElementById('merek_lainnya');
+            if (this.value === 'Lainnya') {
+                merekLainnyaInput.style.display = 'block';
+                merekLainnyaInput.setAttribute('required', 'required');
+                merekLainnyaInput.focus();
+            } else {
+                merekLainnyaInput.style.display = 'none';
+                merekLainnyaInput.removeAttribute('required');
+                merekLainnyaInput.value = ''; // Bersihkan nilai jika tidak dipilih
+            }
+        });
+    </script>
+</body>
+</html>
